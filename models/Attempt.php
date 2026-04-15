@@ -1,6 +1,8 @@
 <?php namespace Livstag\PilotReadyApi\Models;
 
 use Model;
+use Livstag\PilotReadyApi\Models\Exam;
+use Livstag\PilotReadyApi\Models\User;
 
 /**
  * Model
@@ -23,5 +25,13 @@ class Attempt extends Model
      * @var array Validation rules
      */
     public $rules = [
+    ];
+
+    /**
+     * @var array Model relationships
+     */
+    public $belongsTo = [
+        'user' => [User::class, 'key' => 'user_id'],
+        'exam' => [Exam::class, 'key' => 'exam_id'],
     ];
 }
