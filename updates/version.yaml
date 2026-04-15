@@ -9,6 +9,3 @@
 1.0.4:
     - 'Created table livstag_pilotreadyapi_attempts'
     - builder_table_create_livstag_pilotreadyapi_attempts.php
-1.0.5:
-    - 'Add questions column to attempts table'
-    - builder_table_add_questions_to_livstag_pilotreadyapi_attempts.php
