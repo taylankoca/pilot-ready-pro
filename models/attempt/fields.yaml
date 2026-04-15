@@ -1,6 +1,62 @@
 fields:
     id:
         label: Id
-        span: auto
+        span: full
         disabled: 1
         type: number
+    user_id:
+        label: 'User id'
+        span: auto
+        type: recordfinder
+    exam_id:
+        label: 'Exam id'
+        span: auto
+        type: recordfinder
+    correct_count:
+        label: 'Correct count'
+        span: auto
+        type: number
+    wrong_count:
+        label: 'Wrong count'
+        span: auto
+        type: number
+    unanswered_count:
+        label: 'Unanswered count'
+        span: auto
+        type: number
+    total_questions:
+        label: 'Total questions'
+        span: auto
+        type: number
+    score:
+        label: Score
+        span: auto
+        type: number
+    passed:
+        label: Passed
+        span: auto
+        type: checkbox
+    started_at:
+        label: 'Started at'
+        mode: datetime
+        span: auto
+        disabled: 1
+        type: datepicker
+    finished_at:
+        label: 'Finished at'
+        mode: datetime
+        span: auto
+        disabled: 1
+        type: datepicker
+    created_at:
+        label: 'Created at'
+        mode: datetime
+        span: auto
+        disabled: 1
+        type: datepicker
+    updated_at:
+        label: 'Updated at'
+        mode: datetime
+        span: auto
+        disabled: 1
+        type: datepicker

@@ -12,5 +12,13 @@
         'attempts' => 'Attempts',
         'created_at' => 'Record Date',
         'updated_at' => 'Last Update',
+        'basic_information' => 'Basic Information',
+        'questions' => 'Questions',
+        'question' => 'Question',
+        'answer' => 'Answer',
+        'title' => 'Title',
+        'email' => 'E-mail',
+        'fullname' => 'Full Name',
+        'phone' => 'Phone',
     ],
 ];

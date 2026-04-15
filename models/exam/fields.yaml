@@ -1,6 +1,71 @@
-fields:
-    id:
-        label: Id
-        span: auto
-        disabled: 1
-        type: number
+tabs:
+    fields:
+        id:
+            label: Id
+            span: full
+            disabled: 1
+            type: number
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        title:
+            label: Title
+            span: auto
+            type: text
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        score:
+            label: Score
+            span: auto
+            type: number
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        created_at:
+            label: 'Created at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        updated_at:
+            label: 'Updated at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        data:
+            label: Data
+            prompt: 'Add new item'
+            style: default
+            span: full
+            type: repeater
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.questions'
+            form:
+                fields:
+                    question:
+                        label: 'livstag.pilotreadyapi::lang.pilotreadypro.question'
+                        span: full
+                        type: text
+                    choice_a:
+                        label: 'Choice A'
+                        span: full
+                        type: text
+                    choice_b:
+                        label: 'Choice B'
+                        span: full
+                        type: text
+                    choice_c:
+                        label: 'Choice C'
+                        span: full
+                        type: text
+                    choice_d:
+                        label: 'Choice D'
+                        span: full
+                        type: text
+                    answer:
+                        label: 'livstag.pilotreadyapi::lang.pilotreadypro.answer'
+                        options:
+                            a: A
+                            b: B
+                            c: C
+                            d: D
+                        showSearch: true
+                        span: full
+                        type: dropdown

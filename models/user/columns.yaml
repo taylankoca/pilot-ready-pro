@@ -2,6 +2,15 @@ columns:
     id:
         label: 'livstag.pilotreadyapi::lang.pilotreadypro.id'
         type: number
+    email:
+        label: email
+        type: text
+    fullname:
+        label: fullname
+        type: text
+    phone:
+        label: phone
+        type: text
     created_at:
         label: 'livstag.pilotreadyapi::lang.pilotreadypro.created_at'
         type: datetime
