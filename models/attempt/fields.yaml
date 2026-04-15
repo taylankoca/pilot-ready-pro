@@ -1,62 +1,111 @@
-fields:
-    id:
-        label: Id
-        span: full
-        disabled: 1
-        type: number
-    user_id:
-        label: 'User id'
-        span: auto
-        type: recordfinder
-    exam_id:
-        label: 'Exam id'
-        span: auto
-        type: recordfinder
-    correct_count:
-        label: 'Correct count'
-        span: auto
-        type: number
-    wrong_count:
-        label: 'Wrong count'
-        span: auto
-        type: number
-    unanswered_count:
-        label: 'Unanswered count'
-        span: auto
-        type: number
-    total_questions:
-        label: 'Total questions'
-        span: auto
-        type: number
-    score:
-        label: Score
-        span: auto
-        type: number
-    passed:
-        label: Passed
-        span: auto
-        type: checkbox
-    started_at:
-        label: 'Started at'
-        mode: datetime
-        span: auto
-        disabled: 1
-        type: datepicker
-    finished_at:
-        label: 'Finished at'
-        mode: datetime
-        span: auto
-        disabled: 1
-        type: datepicker
-    created_at:
-        label: 'Created at'
-        mode: datetime
-        span: auto
-        disabled: 1
-        type: datepicker
-    updated_at:
-        label: 'Updated at'
-        mode: datetime
-        span: auto
-        disabled: 1
-        type: datepicker
+tabs:
+    fields:
+        id:
+            label: 'livstag.pilotreadyapi::lang.pilotreadypro.id'
+            span: full
+            disabled: 1
+            type: number
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        user:
+            label: User
+            nameFrom: fullname
+            descriptionFrom: email
+            list: $/livstag/pilotreadyapi/models/user/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        exam:
+            label: Exam
+            nameFrom: title
+            descriptionFrom: ''
+            list: $/livstag/pilotreadyapi/models/exam/columns.yaml
+            span: auto
+            type: recordfinder
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        correct_count:
+            label: 'Correct count'
+            span: auto
+            type: number
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        wrong_count:
+            label: 'Wrong count'
+            span: auto
+            type: number
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        unanswered_count:
+            label: 'Unanswered count'
+            span: auto
+            type: number
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        total_questions:
+            label: 'Total questions'
+            span: auto
+            type: number
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        score:
+            label: Score
+            span: auto
+            type: number
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        passed:
+            label: Passed
+            span: auto
+            type: checkbox
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        started_at:
+            label: 'Started at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        finished_at:
+            label: 'Finished at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        created_at:
+            label: 'Created at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        updated_at:
+            label: 'Updated at'
+            mode: datetime
+            span: auto
+            disabled: 1
+            type: datepicker
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.basic_information'
+        questions:
+            label: 'livstag.pilotreadyapi::lang.pilotreadypro.questions'
+            prompt: 'Add new item'
+            style: default
+            span: full
+            type: repeater
+            tab: 'livstag.pilotreadyapi::lang.pilotreadypro.data'
+            form:
+                fields:
+                    question_key:
+                        label: 'livstag.pilotreadyapi::lang.pilotreadypro.question_key'
+                        span: auto
+                        type: text
+                    is_correct:
+                        label: 'livstag.pilotreadyapi::lang.pilotreadypro.is_correct'
+                        options:
+                            'true': 'TRUE'
+                            'false': 'FALSE'
+                        showSearch: true
+                        span: auto
+                        type: dropdown
+                    correct_answer:
+                        label: 'livstag.pilotreadyapi::lang.pilotreadypro.correct_answer'
+                        span: auto
+                        type: text
+                    user_answer:
+                        label: 'livstag.pilotreadyapi::lang.pilotreadypro.user_answer'
+                        span: auto
+                        type: text

@@ -9,7 +9,7 @@ fields:
         span: auto
         type: text
     password:
-        label: Password
+        label: 'livstag.pilotreadyapi::lang.pilotreadypro.password'
         span: auto
         type: password
     fullname:

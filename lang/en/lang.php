@@ -20,5 +20,11 @@
         'email' => 'E-mail',
         'fullname' => 'Full Name',
         'phone' => 'Phone',
+        'password' => 'Password',
+        'data' => 'Data',
+        'question_key' => 'Question Key',
+        'is_correct' => 'Is Correct',
+        'correct_answer' => 'Correct Answer',
+        'user_answer' => 'User Answer',
     ],
 ];

@@ -21,6 +21,7 @@ class BuilderTableCreateLivstagPilotreadyapiAttempts extends Migration
             $table->boolean('passed')->nullable();
             $table->dateTime('started_at')->nullable();
             $table->dateTime('finished_at')->nullable();
+            $table->text('questions')->nullable();
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
             $table->timestamp('deleted_at')->nullable();
