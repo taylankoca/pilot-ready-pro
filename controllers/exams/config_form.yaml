@@ -1,0 +1,10 @@
+name: Exams
+form: $/livstag/pilotreadyapi/models/exam/fields.yaml
+modelClass: Livstag\PilotReadyApi\Models\Exam
+defaultRedirect: livstag/pilotreadyapi/exams
+create:
+    redirect: 'livstag/pilotreadyapi/exams/update/:id'
+    redirectClose: livstag/pilotreadyapi/exams
+update:
+    redirect: livstag/pilotreadyapi/exams
+    redirectClose: livstag/pilotreadyapi/exams

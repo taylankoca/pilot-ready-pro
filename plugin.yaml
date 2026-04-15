@@ -1,0 +1,36 @@
+plugin:
+    name: 'livstag.pilotreadyapi::lang.plugin.name'
+    description: 'livstag.pilotreadyapi::lang.plugin.description'
+    author: Livstag
+    icon: oc-icon-plane
+    homepage: ''
+permissions:
+    pilotreadypro:
+        tab: 'livstag.pilotreadyapi::lang.pilotreadypro.pilotreadypro'
+        label: 'livstag.pilotreadyapi::lang.pilotreadypro.manage_pilotreadypro'
+navigation:
+    piplotreadypro:
+        label: 'livstag.pilotreadyapi::lang.pilotreadypro.pilotreadypro'
+        url: livstag/pilotreadyapi/users
+        icon: icon-plane
+        permissions:
+            - pilotreadypro
+        sideMenu:
+            users:
+                label: 'livstag.pilotreadyapi::lang.pilotreadypro.users'
+                url: livstag/pilotreadyapi/users
+                icon: icon-users
+                permissions:
+                    - pilotreadypro
+            exams:
+                label: 'livstag.pilotreadyapi::lang.pilotreadypro.exams'
+                url: livstag/pilotreadyapi/exams
+                icon: icon-steam-square
+                permissions:
+                    - pilotreadypro
+            attempts:
+                label: 'livstag.pilotreadyapi::lang.pilotreadypro.attempts'
+                url: livstag/pilotreadyapi/attempts
+                icon: icon-sitemap
+                permissions:
+                    - pilotreadypro

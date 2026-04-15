@@ -1,0 +1,10 @@
+columns:
+    id:
+        label: 'livstag.pilotreadyapi::lang.pilotreadypro.id'
+        type: number
+    created_at:
+        label: 'livstag.pilotreadyapi::lang.pilotreadypro.created_at'
+        type: datetime
+    updated_at:
+        label: 'livstag.pilotreadyapi::lang.pilotreadypro.updated_at'
+        type: datetime

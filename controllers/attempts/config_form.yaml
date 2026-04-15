@@ -1,0 +1,10 @@
+name: Attempts
+form: $/livstag/pilotreadyapi/models/attempt/fields.yaml
+modelClass: Livstag\PilotReadyApi\Models\Attempt
+defaultRedirect: livstag/pilotreadyapi/attempts
+create:
+    redirect: 'livstag/pilotreadyapi/attempts/update/:id'
+    redirectClose: livstag/pilotreadyapi/attempts
+update:
+    redirect: livstag/pilotreadyapi/attempts
+    redirectClose: livstag/pilotreadyapi/attempts

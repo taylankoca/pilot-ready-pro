@@ -1,0 +1,10 @@
+name: Users
+form: $/livstag/pilotreadyapi/models/user/fields.yaml
+modelClass: Livstag\PilotReadyApi\Models\User
+defaultRedirect: livstag/pilotreadyapi/users
+create:
+    redirect: 'livstag/pilotreadyapi/users/update/:id'
+    redirectClose: livstag/pilotreadyapi/users
+update:
+    redirect: livstag/pilotreadyapi/users
+    redirectClose: livstag/pilotreadyapi/users
