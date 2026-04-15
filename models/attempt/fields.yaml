@@ -89,6 +89,14 @@ tabs:
             tab: 'livstag.pilotreadyapi::lang.pilotreadypro.data'
             form:
                 fields:
+                    question_no:
+                        label: 'Question no'
+                        span: auto
+                        type: number
+                    source_question_no:
+                        label: 'Source question no'
+                        span: auto
+                        type: number
                     question_key:
                         label: 'livstag.pilotreadyapi::lang.pilotreadypro.question_key'
                         span: auto
