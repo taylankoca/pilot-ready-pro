@@ -57,13 +57,23 @@ class Users extends Controller
             return;
         }
 
+        $loginUrl = trim((string) env('APP_LOGIN_URL', ''));
+        if ($loginUrl === '') {
+            $loginUrl = rtrim((string) env('APP_URL', ''), '/');
+        }
+
         $subject = '[PilotReadyPro] Yeni Şifreniz';
         $body = "Merhaba {$fullname},\n\n"
               . "PilotReadyPro hesabınız için yeni bir şifre oluşturuldu.\n\n"
               . "E-posta: {$recipient}\n"
-              . "Yeni şifreniz: {$newPassword}\n\n"
-              . "Güvenliğiniz için lütfen giriş yaptıktan sonra şifrenizi en kısa sürede değiştirin.\n\n"
-              . "Saygılarımızla,\nPilotReadyPro Ekibi";
+              . "Yeni şifreniz: {$newPassword}\n\n";
+
+        if ($loginUrl !== '') {
+            $body .= "Giriş yapmak için: {$loginUrl}\n\n";
+        }
+
+        $body .= "Güvenliğiniz için lütfen giriş yaptıktan sonra şifrenizi en kısa sürede değiştirin.\n\n"
+               . "Saygılarımızla,\nPilotReadyPro Ekibi";
 
         try {
             Mail::raw($body, function ($message) use ($recipient, $fullname, $subject) {
