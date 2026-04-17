@@ -35,6 +35,16 @@
                 </button>
                 <button
                     type="button"
+                    class="btn btn-warning"
+                    data-request="onSendNewPassword"
+                    data-load-indicator="Generating new password..."
+                    data-request-confirm="Generate a new password for this user and email it to them?">
+                    <i class="icon-key"></i>
+                    Yeni Şifre Oluştur ve Gönder
+                </button>
+
+                <button
+                    type="button"
                     class="oc-icon-trash-o btn-icon danger pull-right"
                     data-request="onDelete"
                     data-load-indicator="<?= e(trans('backend::lang.form.deleting')) ?>"
