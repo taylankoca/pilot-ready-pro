@@ -28,19 +28,19 @@ class Users extends Controller
     {
         $user = PilotUser::find((int) $recordId);
         if (!$user) {
-            Flash::error('User not found.');
+            Flash::error('Kullanıcı bulunamadı.');
             return;
         }
 
         $recipient = trim((string) $user->email);
         if ($recipient === '' || !filter_var($recipient, FILTER_VALIDATE_EMAIL)) {
-            Flash::error('User does not have a valid email address.');
+            Flash::error('Kullanıcının geçerli bir e-posta adresi yok.');
             return;
         }
 
         $fullname = trim((string) $user->fullname);
         if ($fullname === '') {
-            $fullname = 'there';
+            $fullname = 'Değerli kullanıcımız';
         }
 
         $newPassword = $this->generateRandomPassword();
@@ -53,17 +53,17 @@ class Users extends Controller
                 'user_id' => (int) $user->id,
                 'error' => $e->getMessage(),
             ]);
-            Flash::error('New password could not be saved: ' . $e->getMessage());
+            Flash::error('Yeni şifre kaydedilemedi: ' . $e->getMessage());
             return;
         }
 
-        $subject = '[PilotReadyPro] Your new password';
-        $body = "Hello {$fullname},\n\n"
-              . "A new password has been generated for your PilotReadyPro account.\n\n"
-              . "Email: {$recipient}\n"
-              . "New password: {$newPassword}\n\n"
-              . "For your security, please sign in and change this password as soon as possible.\n\n"
-              . "Best regards,\nPilotReadyPro Team";
+        $subject = '[PilotReadyPro] Yeni Şifreniz';
+        $body = "Merhaba {$fullname},\n\n"
+              . "PilotReadyPro hesabınız için yeni bir şifre oluşturuldu.\n\n"
+              . "E-posta: {$recipient}\n"
+              . "Yeni şifreniz: {$newPassword}\n\n"
+              . "Güvenliğiniz için lütfen giriş yaptıktan sonra şifrenizi en kısa sürede değiştirin.\n\n"
+              . "Saygılarımızla,\nPilotReadyPro Ekibi";
 
         try {
             Mail::raw($body, function ($message) use ($recipient, $fullname, $subject) {
@@ -71,32 +71,27 @@ class Users extends Controller
                 $message->subject($subject);
             });
 
-            Flash::success('New password generated and emailed to ' . $recipient);
+            Flash::success('Yeni şifre oluşturuldu ve ' . $recipient . ' adresine gönderildi.');
         } catch (\Exception $e) {
             Log::warning('New password email could not be sent.', [
                 'user_id' => (int) $user->id,
                 'recipient' => $recipient,
                 'error' => $e->getMessage(),
             ]);
-            Flash::error('Password saved but email could not be sent: ' . $e->getMessage());
+            Flash::error('Şifre kaydedildi ancak e-posta gönderilemedi: ' . $e->getMessage());
         }
     }
 
-    protected function generateRandomPassword($length = 12)
+    protected function generateRandomPassword($length = 6)
     {
-        $alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
-        $symbols = '!@#$%^&*';
+        $alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
         $max = strlen($alphabet) - 1;
-        $maxSym = strlen($symbols) - 1;
 
         $password = '';
-        for ($i = 0; $i < $length - 2; $i++) {
+        for ($i = 0; $i < $length; $i++) {
             $password .= $alphabet[random_int(0, $max)];
         }
 
-        $password .= $symbols[random_int(0, $maxSym)];
-        $password .= (string) random_int(0, 9);
-
-        return str_shuffle($password);
+        return $password;
     }
 }
